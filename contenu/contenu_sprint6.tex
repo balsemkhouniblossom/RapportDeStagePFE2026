@@ -289,9 +289,115 @@ La supervision présente l'état des machines, la dernière mesure reçue et les
     \caption{Supervision en temps réel des équipements}
     \label{fig:sprint6-live-monitoring}
 \end{figure}
+La surveillance des équipements repose sur un prototype de nœud de mesure destiné à valider la chaîne complète, depuis l'acquisition des signaux jusqu'à leur restitution dans l'interface. Faute de documentation technique détaillée sur les équipements d'IPROTEX, ce prototype ne reproduit pas le comportement physique réel des machines de production. Il démontre le fonctionnement des mécanismes de collecte, de transport et d'exploitation des données.
+
+\subsubsection{Architecture du nœud de mesure}
+
+Le nœud est réalisé autour d'un microcontrôleur doté d'une connexion Wi-Fi. Deux capteurs sont reliés au bus I2C :
+
+\begin{itemize}
+    \item un module MPU-6050, qui fournit les accélérations selon les trois axes, les vitesses angulaires selon les trois axes ainsi qu'une mesure de température interne ;
+    \item un module INA219, qui fournit la tension du bus, le courant et la puissance électrique.
+\end{itemize}
+
+Le micrologiciel gère la connexion Wi-Fi, la connexion au courtier MQTT, la synchronisation horaire par NTP, la publication périodique des mesures et l'envoi d'un message de présence. Les échanges MQTT sont protégés par TLS et le certificat de l'autorité de certification est embarqué dans le firmware.
+
+Les capteurs sont initialisés au démarrage sans bloquer le fonctionnement : si l'un d'eux n'est pas détecté, la télémétrie continue avec les grandeurs disponibles. Seules les valeurs numériques finies sont publiées, ce qui évite de transmettre des mesures invalides en cas d'erreur de lecture.
+
+\subsubsection{Grandeurs mesurées et grandeurs dérivées}
+
+Le prototype ne mesure pas directement trois grandeurs physiques nominales, mais acquiert les signaux permettant de les estimer. Cette distinction est essentielle pour interpréter correctement les résultats.
+
+\begin{table}[H]
+\centering
+\caption{Grandeurs acquises par le prototype et leur interprétation}
+\label{tab:variables-iot}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Grandeur visée} & \textbf{Signaux réellement transmis} & \textbf{Unité} & \textbf{Interprétation} \\
+\hline
+Vibration &
+\texttt{accel\_x\_ms2}, \texttt{accel\_y\_ms2}, \texttt{accel\_z\_ms2} &
+m/s² &
+Composantes brutes de l'accélération. Un indicateur de vibration, par exemple une valeur efficace, doit être dérivé côté plateforme. \\
+\hline
+Rotation &
+\texttt{gyro\_x\_rads}, \texttt{gyro\_y\_rads}, \texttt{gyro\_z\_rads} &
+rad/s &
+Vitesses angulaires mesurées par le même module. \\
+\hline
+Charge électrique &
+\texttt{bus\_voltage\_v}, \texttt{current\_a}, \texttt{power\_w} &
+V, A, W &
+Grandeurs électriques mesurées par l'INA219. Elles constituent une approximation de la charge et non une mesure d'effort mécanique. \\
+\hline
+Température &
+\texttt{sensor\_temp\_c} &
+°C &
+Température interne du capteur MPU-6050. Elle ne correspond ni à la température de contact ni à la température ambiante de la machine. \\
+\hline
+\end{tabularx}
+\end{table}
+
+La charge est donc approchée par la consommation électrique, et la température par la mesure interne du capteur. Ces substitutions sont acceptables pour valider une architecture, mais elles ne permettent pas de conclure à une surveillance métrologique de l'équipement.
+
+\subsubsection{Chaîne de collecte et horodatage}
+
+Chaque mesure est encapsulée dans un message JSON et publiée sur le courtier MQTT. La télémétrie est transmise sur le sujet \texttt{devices/<identifiant>/telemetry} et le message de présence sur \texttt{devices/<identifiant>/heartbeat}. L'identifiant du dispositif, les identifiants de connexion et une clé d'API sont fournis par la configuration du firmware.
+
+Un extrait de message de télémétrie est présenté ci-dessous :
+
+\begin{verbatim}
+{
+  "api_key": "...",
+  "recorded_at": "2026-04-12T09:41:07Z",
+  "metrics": {
+    "accel_x_ms2": 0.12,
+    "accel_y_ms2": -0.04,
+    "accel_z_ms2": 9.78,
+    "gyro_x_rads": 0.00,
+    "gyro_y_rads": 0.01,
+    "gyro_z_rads": -0.02,
+    "sensor_temp_c": 26.41,
+    "bus_voltage_v": 5.02,
+    "current_a": 0.184,
+    "power_w": 0.924
+  }
+}
+\end{verbatim}
+
+L'horodatage est obtenu par synchronisation NTP et exprimé en temps universel coordonné au format ISO~8601. Lorsque la synchronisation n'a pas encore abouti, le champ \texttt{recorded\_at} est omis et le backend utilise l'instant de réception. Cette dégradation est explicitement prévue par le firmware.
+
+Le message de présence contient la clé d'API et la version du firmware. Il permet au backend de distinguer un équipement actif d'un équipement silencieux et de connaître la version logicielle embarquée.
+
+Les tentatives de reconnexion Wi-Fi et MQTT sont espacées par des intervalles configurables. Les fréquences de publication de la télémétrie et du message de présence sont également paramétrables. Cette organisation évite les boucles de reconnexion trop rapides et permet d'adapter la charge réseau au contexte de démonstration.
+
+\subsubsection{Limites du prototype}
+
+Plusieurs limites doivent être explicitées.
+
+Le nœud n'a fait l'objet ni d'un étalonnage métrologique, ni d'une fixation normalisée sur un équipement. La position et l'orientation du capteur influencent directement les accélérations mesurées, de sorte que les valeurs obtenues ne sont pas comparables d'un montage à l'autre.
+
+La mesure de température correspond à la température interne du capteur. Elle est sensible à l'échauffement propre du composant et ne peut donc pas servir d'indicateur thermique de la machine.
+
+La charge est déduite de la tension, du courant et de la puissance électriques. L'interprétation de ces valeurs dépend du point de mesure, qui doit être documenté : alimentation du nœud, alimentation d'un moteur ou d'un variateur. Ce point n'est pas établi dans le prototype.
+
+La publication est effectuée sans accusé de réception et sans rétention. Une coupure réseau peut donc entraîner la perte de messages. Ce comportement est acceptable pour une démonstration, mais une exploitation industrielle nécessiterait une stratégie de fiabilité adaptée.
+
+Enfin, aucune synchronisation n'est prévue avec les cadences de production ou les ordres de fabrication. Les mesures ne peuvent donc pas être rattachées à une série fabriquée ni à un régime de fonctionnement identifié.
+
+\subsubsection{Jumeau numérique}
+
+Le jumeau numérique développé constitue un prototype de représentation de l'état des machines. Il restitue les informations disponibles dans la plateforme : état de fonctionnement, dernières mesures, alertes actives et indicateur de santé. L'interface de supervision présentée à la figure~\ref{fig:sprint6-live-monitoring} correspond à cette représentation.
+
+Il ne s'agit pas d'une simulation physique du comportement de l'équipement. Les caractéristiques mécaniques, les tolérances, les régimes de fonctionnement et les paramètres constructeur ne sont pas connus pour les machines concernées. Le jumeau numérique doit donc être interprété comme une interface de supervision et non comme une réplique fidèle de la machine réelle.
+
+Une version industrielle nécessiterait la documentation technique des équipements, la modélisation de leur comportement, la synchronisation avec les données de production et une validation par les responsables de maintenance.
+
 \subsubsection{Collecte et diffusion en temps réel}
 
-Les mesures sont transmises par MQTT puis traitées par le backend. Chaque message est authentifié, validé et horodaté avant son enregistrement.
+Le nœud de mesure décrit ci-dessus transmet ses mesures par MQTT ; le backend les authentifie, les valide et les horodate avant de les enregistrer. Le tableau~\ref{tab:variables-iot} récapitule les grandeurs effectivement transmises.
 
 Les messages sont publiés sur des sujets préfixés par \texttt{devices/\{id\}/}, puis suffixés par \texttt{telemetry}, \texttt{heartbeat} ou \texttt{fault}. Le courtier MQTT repose sur un protocole de publication et d'abonnement adapté aux échanges de faible volume entre équipements \cite{mqtt_docs}. Il reste optionnel : en l'absence de configuration, le service ne se connecte pas et le reste de la plateforme continue de fonctionner. Les routes REST dédiées au battement, aux mesures et aux alarmes offrent le même traitement, protégées par une garde d'authentification propre aux appareils.
 
