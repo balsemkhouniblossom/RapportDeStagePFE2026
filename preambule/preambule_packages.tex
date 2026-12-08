@@ -1,4 +1,4 @@
-% ===================== MARGES =====================
+﻿% ===================== MARGES =====================
 \usepackage{geometry}
 \geometry{hmargin=2.5cm,vmargin=2.5cm}
 
@@ -52,6 +52,16 @@
 {\thesection}
 {0.2cm}
 {}
+% Chaque nouveau chapitre (\section) demarre sur une page neuve.
+% Le test evite une page blanche si un \clearpage precede deja.
+\makeatletter
+\let\report@section\section
+\renewcommand{\section}{%
+  \@ifstar{\report@section*}{\report@section@break}}
+\newcommand{\report@section@break}[2][]{%
+  \ifdim\pagetotal>\z@\clearpage\fi
+  \report@section[#1]{#2}}
+\makeatother
 
 \titleformat{\subsection}
 {\bfseries\large}

@@ -534,6 +534,7 @@ Le tableau~\ref{tab:tests-sprint6} présente les scénarios de test retenus pour
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.9}
 \begin{longtable}{|p{0.9cm}|>{\raggedright\arraybackslash}p{7cm}|>{\raggedright\arraybackslash}p{4.7cm}|}
 \caption{Scénarios de test du Sprint 6}
 \label{tab:tests-sprint6}\\
@@ -638,7 +639,7 @@ Les tests confirment la cohérence de la chaîne : une mesure transmise par MQTT
 
 \subsection{Revue du Sprint et conclusion}
 
-Lors de la revue, l'enregistrement d'un équipement, la transmission de mesures, la supervision en temps réel, le lancement d'une analyse et sa validation ont été présentés.
+La revue a présenté la collecte des mesures, la supervision et le traitement des anomalies. Elle a rappelé que le modèle d'anomalies reste un prototype non prescriptif évalué sur des données publiques.
 
 Les principaux résultats sont les suivants :
 
@@ -648,6 +649,3 @@ Les principaux résultats sont les suivants :
     \item indicateur de santé, analyse des anomalies, validation humaine et notifications.
 \end{itemize}
 
-La rétrospective a souligné la différence de nature entre les deux mécanismes de prédiction : l'indicateur de santé résume l'activité de maintenance, le modèle d'anomalies analyse un signal vibratoire. Ce dernier reste un prototype de recherche évalué sur un jeu de données public, non prescriptif en l'état.
-
-Le Sprint 7 sera consacré au déploiement et à la démarche DevSecOps.

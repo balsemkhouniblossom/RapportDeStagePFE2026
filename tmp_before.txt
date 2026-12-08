@@ -1,0 +1,63 @@
+des utilisateurs, des profils, des rôles et des autorisations ;
+— Chapitre 4 – Sprint 2 : Gestion des machines et des équipements : gestion des machines,
+des modules et des documents techniques associés ;
+— Chapitre 5 – Sprint 3 : Maintenance préventive : gestion des plans, des listes de contrôle
+et du cycle de validation des interventions préventives ;
+— Chapitre 6 – Sprint 4 : Maintenance corrective et ordres de travail : signalement des
+pannes, gestion des interventions et suivi du cycle de vie des ordres de travail ;
+— Chapitre 7 – Sprint 5 : Gestion des stocks, rapports et tableaux de bord : suivi des pièces
+de rechange, des mouvements de stock, des notifications, des rapports et des indicateurs ;
+— Chapitre 8 – Sprint 6 : Surveillance et maintenance prédictive : supervision des
+équipements connectés, analyse des données et détection d’anomalies ;
+— Chapitre 9 – Sprint 7 : Déploiement, supervision et DevSecOps : automatisation des
+contrôles, déploiement, surveillance et sécurisation de la plateforme.
+Enfin, la conclusion générale synthétise les résultats obtenus, les difficultés rencontrées, les apports
+du projet et ses perspectives d’évolution.
+
+16/138
+
+1 Présentation Générale
+1.1 Introduction
+Ce premier chapitre présente le cadre général du projet de fin d’études réalisé au sein d’IPROTEX
+Tunisie . Il introduit l’organisme d’accueil, le contexte industriel, la problématique et les objectifs
+ayant conduit au développement de la plateforme GMAO.
+Il expose ensuite les pratiques actuelles de maintenance ainsi qu’une étude comparative de solutions
+disponibles à l’échelle nationale et internationale. Cette analyse permet de dégager leurs principaux
+avantages et leurs limites par rapport aux besoins d’IPROTEX Tunisie, puis de justifier la solution
+proposée.
+Enfin, ce chapitre présente la méthodologie agile adoptée et son adaptation à l’organisation du
+projet.
+
+1.2 Cadre général du stage
+Dans le cadre de ma formation d’ingénieur à l’École Supérieure Privée d’Ingénierie et de
+Technologies (ESPRIT), j’ai réalisé mon projet de fin d’études au sein d’IPROTEX Tunisie , du
+1er mars au 1er septembre 2026, sous l’encadrement de Monsieur Mohamed Yassine Den Debba.
+Ce stage constitue une mise en application des connaissances techniques et méthodologiques
+acquises au cours de ma formation. Il m’a permis de participer aux différentes phases d’un projet
+informatique, depuis l’analyse des besoins jusqu’au déploiement, en passant par la conception, le
+développement et la validation.
+La mission confiée consiste à concevoir et à développer une plateforme web de Gestion de la
+Maintenance Assistée par Ordinateur adaptée aux activités d’IPROTEX Tunisie. La solution vise à
+centraliser les informations de maintenance, à améliorer le suivi des équipements et à organiser les
+interventions réalisées par les opérateurs, les techniciens et les administrateurs.
+Le périmètre du projet couvre notamment la gestion des utilisateurs, des machines, des documents
+techniques, des opérations préventives et correctives, des ordres de travail, des stocks et des
+indicateurs de maintenance. Il comprend également la surveillance des équipements, la détection
+d’anomalies et la mise en place d’une démarche DevSecOps pour contrôler la qualité, la sécurité, le
+déploiement et la supervision de la plateforme.
+
+1.3 Présentation de l’organisme d’accueil
+1.3.1 IPROTEX Tunisie et le groupe IPROTEX
+IPROTEX Tunisie est l’implantation tunisienne du groupe allemand IPROTEX GmbH & Co. KG.
+Fondé en 1999 et établi à Münchberg, en Allemagne, le groupe est spécialisé dans le développement
+et la fabrication de textiles techniques destinés à la protection de composants industriels [1].
+Les produits développés par IPROTEX sont notamment utilisés pour protéger les câbles, les
+faisceaux électriques, les tuyaux et d’autres composants contre la chaleur, l’abrasion, les vibrations et
+différentes contraintes mécaniques. L’industrie automobile constitue son principal secteur d’activité,
+mais le groupe intervient également dans les domaines ferroviaire, aéronautique, industriel et dans
+celui de la mobilité électrique [2].
+Le groupe dispose de plusieurs implantations internationales, notamment en Allemagne, en
+Tunisie, en Chine, au Mexique et en Macédoine du Nord. Cette présence lui permet d’accompagner
+17/138
+
+

@@ -1,0 +1,94 @@
+des rapports et un historique associé à chaque machine.
+    Enfin, la plateforme prend en charge la réception de données provenant d’équipements connectés
+et leur diffusion en temps réel. Un service indépendant permet d’effectuer des analyses d’anomalies
+dont les résultats sont enregistrés et soumis à une validation humaine. L’architecture modulaire du
+système facilite son évolution et l’intégration progressive de nouvelles fonctionnalités.
+
+1.6 Méthodologie de travail
+    Le développement du projet a été organisé selon une démarche agile inspirée de Scrum. Ce cadre
+de travail repose sur une réalisation itérative et incrémentale au cours de cycles appelés Sprints.
+Chaque Sprint poursuit un objectif défini et produit un ensemble cohérent de fonctionnalités pouvant
+être vérifié avant le démarrage de l’itération suivante [18].
+    Le choix de cette démarche se justifie par le caractère évolutif du projet. Certaines fonctionnalités
+ont été précisées ou réorganisées au fur et à mesure de l’analyse des processus de maintenance, de
+l’étude des documents internes et des échanges avec l’encadrant professionnel.
+
+1.6.1 Principes de Scrum
+
+   Scrum s’appuie sur la transparence, l’inspection et l’adaptation. Les besoins sont regroupés dans
+un Product Backlog, puis sélectionnés et organisés dans des Sprint Backlogs. À la fin de chaque
+Sprint, les fonctionnalités réalisées forment un incrément du produit [18].
+   Le déroulement d’une itération comprend principalement la planification du Sprint, la réalisation
+des fonctionnalités, leur vérification et l’analyse des résultats obtenus. Les retours recueillis permettent
+ensuite d’adapter les priorités et de préparer le Sprint suivant.
+
+                                                              Sprint                      Incrément
+   Product Backlog             Sprint Planning
+                                                      Développement et tests             fonctionnel
+
+
+
+
+                           Retours et adaptation        Sprint Retrospective           Sprint Review
+
+                      Figure 3 Cycle de développement selon Scrum, adapté de [18]
+
+
+1.6.2 Adaptation de Scrum au projet
+
+    Dans le cadre de ce projet réalisé individuellement, les responsabilités de Scrum ont été adaptées
+aux conditions du stage. L’encadrant professionnel a contribué à l’expression des besoins, à la
+définition des priorités et à la validation des résultats. L’étudiante a assuré la planification, la
+conception, le développement, les tests et la documentation de la plateforme.
+    Le suivi quotidien a été réalisé individuellement, tandis que des échanges périodiques avec
+l’encadrant ont permis d’examiner l’avancement et d’ajuster les priorités. Le Product Backlog a
+regroupé les besoins du projet, les Sprint Backlogs ont défini le travail de chaque itération et les
+fonctionnalités validées ont constitué les incréments successifs de la plateforme.
+
+
+
+
+                                                  23/138
+1.6.3 Organisation du projet en Sprints
+
+   Le projet comprend un Sprint 0 consacré à l’analyse et à la préparation, suivi de sept Sprints de
+réalisation :
+  — Sprint 0 – Analyse et spécification des besoins : identification des acteurs, définition des
+    besoins, élaboration du Product Backlog et choix de l’architecture ;
+  — Sprint 1 – Authentification et gestion des accès : gestion des comptes, des profils, des
+    rôles et des autorisations ;
+  — Sprint 2 – Gestion des machines et des équipements : gestion des machines, des modules
+    et des documents techniques ;
+  — Sprint 3 – Maintenance préventive : gestion des plans, des occurrences et des listes de
+    contrôle ;
+  — Sprint 4 – Maintenance corrective et ordres de travail : traitement des pannes, des
+    interventions et du cycle de vie des ordres de travail ;
+  — Sprint 5 – Stocks, rapports et tableaux de bord : gestion des pièces, des mouvements de
+    stock, des notifications, des rapports et des indicateurs ;
+  — Sprint 6 – Surveillance et maintenance prédictive : communication avec les équipements
+    connectés, suivi en temps réel et analyse des anomalies ;
+  — Sprint 7 – Déploiement, supervision et DevSecOps : automatisation des contrôles,
+    déploiement, surveillance et sécurisation de la plateforme.
+    Cette organisation permet de traiter progressivement les différentes dimensions fonctionnelles et
+techniques du projet tout en conservant une cohérence entre les besoins, la conception, la réalisation
+et la validation.
+
+
+Conclusion
+    Ce chapitre a présenté l’organisme d’accueil, le contexte industriel et la problématique ayant
+conduit au développement de la plateforme GMAO. L’étude des pratiques internes a montré que
+l’entreprise dispose de procédures et de référentiels de maintenance structurés, mais répartis entre
+plusieurs documents indépendants.
+    L’analyse de solutions nationales et internationales a permis d’identifier les principales fonctionnalités
+d’une GMAO ainsi que les contraintes liées à leur adaptation au contexte d’IPROTEX Tunisie. Ces
+constats ont justifié le développement d’une solution centralisée intégrant les équipements, les
+opérations préventives et correctives, les ordres de travail et les pièces de rechange.
+    Enfin, la démarche agile adoptée et le découpage du projet en Sprints ont été présentés. Le chapitre
+suivant, intitulé « Analyse et spécification des besoins », détaille les acteurs, les besoins fonctionnels
+et non fonctionnels, le Product Backlog et l’architecture générale de la plateforme.
+
+
+
+
+                                                  24/138
+

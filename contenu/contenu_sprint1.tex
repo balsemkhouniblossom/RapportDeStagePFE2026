@@ -267,6 +267,7 @@ Les principales fonctionnalités du Sprint ont été vérifiées au moyen de tes
 
 {\small
 \setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.9}
 \begin{longtable}{|p{0.9cm}|p{8.2cm}|p{5.4cm}|}
 \caption{Scénarios de test du Sprint 1}
 \label{tab:tests-sprint1}\\
@@ -346,20 +347,15 @@ Limitation des requêtes appliquée \\
 
 \subsection{Revue du Sprint et conclusion}
 
-Lors de la revue du Sprint, les mécanismes d'inscription, d'authentification, de récupération du mot de passe, de gestion du profil et d'administration des comptes ont été présentés. Le contrôle d'accès fondé sur les rôles a également été vérifié pour les trois profils de la plateforme.
+La revue a présenté l'inscription, l'authentification, la récupération du mot de passe, la gestion des profils et l'administration des comptes, ainsi que le contrôle d'accès par rôle. Ces échanges ont confirmé le rôle central de l'identité et des autorisations.
 
 Les principaux résultats obtenus sont les suivants :
 
-\begin{itemize}
+\begin{itemize}[nosep,leftmargin=1.2em]
     \item mise en place d'un accès sécurisé et contrôlé à la plateforme ;
     \item intégration de l'authentification locale et de l'authentification Google~\cite{google_oauth} ;
     \item gestion des profils, des rôles et des états des comptes ;
     \item approbation des utilisateurs par l'administrateur ;
-    \item protection des routes et des points d'entrée de l'API ;
-    \item séparation des sessions d'accès et de rafraîchissement ;
-    \item application effective des autorisations selon les rôles.
+    \item protection des routes API, séparation des jetons d'accès et de rafraîchissement et contrôle des autorisations par rôle.
 \end{itemize}
 
-La rétrospective a confirmé l'intérêt de traiter ce module en premier, puisque les fonctionnalités développées dans les Sprints suivants reposent toutes sur l'identité et les autorisations des utilisateurs.
-
-Le Sprint 2 sera consacré à la gestion des machines, des modules et des documents techniques.
