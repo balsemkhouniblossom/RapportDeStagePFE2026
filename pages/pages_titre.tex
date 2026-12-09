@@ -2,7 +2,13 @@
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\paperwidth,height=\paperheight]{images/Signatures.png}
+    \includegraphics[width=\paperwidth,height=\paperheight]{images/page_signature.pdf}
+    % Signature acad?mique plac?e dans la zone r?serv?e ? l'encadrante.
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=south west,inner sep=0pt] at
+            ([xshift=192pt,yshift=269pt]current page.south west)
+            {\includegraphics[width=210pt]{images/signature_academique.png}};
+    \end{tikzpicture}
 \end{figure}
 
 \restoregeometry

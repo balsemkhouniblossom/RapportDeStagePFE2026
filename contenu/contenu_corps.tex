@@ -24,23 +24,22 @@ Le développement a été conduit selon une démarche agile inspirée de Scrum. 
 Le présent rapport est organisé en neuf chapitres :
 
 \begin{itemize}
-    \item \textbf{Chapitre 1 -- Présentation générale :} présentation de l’organisme d’accueil, du projet, de l’étude préalable, de la solution proposée et de la méthodologie adoptée ;
+    \item \textbf{Chapitre 1 -- Présentation générale :} est consacré à la présentation de l’organisme d’accueil, du projet, de l’étude préalable, de la solution proposée et de la méthodologie adoptée ;
 
-    \item \textbf{Chapitre 2 -- Analyse et spécification des besoins :} identification des acteurs et des besoins, présentation du Product Backlog, planification des Sprints et description de l’architecture générale ;
+    \item \textbf{Chapitre 2 -- Analyse et spécification des besoins :} porte sur l'identification des acteurs et des besoins, présentation du Product Backlog, planification des Sprints et description de l’architecture générale ;
 
-    \item \textbf{Chapitre 3 -- Sprint 1 : Authentification et gestion des accès :} gestion de l’authentification, des utilisateurs, des profils, des rôles et des autorisations ;
+    \item \textbf{Chapitre 3 -- Sprint 1 : Authentification et gestion des accès :} est consacré à la mise en place du mécanisme d’authentification ainsi qu'à l'administration des utilisateurs, des profils, des rôles et des autorisations ;
 
-    \item \textbf{Chapitre 4 -- Sprint 2 : Gestion des machines et des équipements :} gestion des machines, des modules et des documents techniques associés ;
+    \item \textbf{Chapitre 4 -- Sprint 2 : Gestion des machines et des équipements :} porte sur la gestion des machines, des modules et des documents techniques associés ;
 
     \item \textbf{Chapitre 5 -- Sprint 3 : Maintenance préventive :} gestion des plans, des listes de contrôle et du cycle de validation des interventions préventives ;
 
-    \item \textbf{Chapitre 6 -- Sprint 4 : Maintenance corrective et ordres de travail :} signalement des pannes, gestion des interventions et suivi du cycle de vie des ordres de travail ;
+    \item \textbf{Chapitre 6 -- Sprint 4 : Maintenance corrective et ordres de travail :} est consacré au signalement des pannes, à la gestion des interventions et au suivi du cycle de vie des ordres de travail ;
+    \item \textbf{Chapitre 7 -- Sprint 5 : Gestion des stocks, rapports et tableaux de bord :} porte sur le suivi des pièces de rechange, des mouvements de stock, des notifications, des rapports et des indicateurs ;
 
-    \item \textbf{Chapitre 7 -- Sprint 5 : Gestion des stocks, rapports et tableaux de bord :} suivi des pièces de rechange, des mouvements de stock, des notifications, des rapports et des indicateurs ;
+    \item \textbf{Chapitre 8 -- Sprint 6 : Surveillance et maintenance prédictive :} présente la supervision des équipements connectés, analyse des données et détection d’anomalies ;
 
-    \item \textbf{Chapitre 8 -- Sprint 6 : Surveillance et maintenance prédictive :} supervision des équipements connectés, analyse des données et détection d’anomalies ;
-
-    \item \textbf{Chapitre 9 -- Sprint 7 : Déploiement, supervision et DevSecOps :} automatisation des contrôles, déploiement, surveillance et sécurisation de la plateforme.
+    \item \textbf{Chapitre 9 -- Sprint 7 : Déploiement, supervision et DevSecOps :} est consacré à l'automatisation des contrôles, au déploiement, à la surveillance et à la sécurisation de la plateforme.
 \end{itemize}
 
 Enfin, la conclusion générale synthétise les résultats obtenus, les difficultés rencontrées, les apports du projet et ses perspectives d’évolution.
@@ -86,7 +85,6 @@ Le présent projet de fin d’études est réalisé au sein d’IPROTEX Tunisie.
     \caption{Logo du groupe IPROTEX}
     \label{fig:logo-iprotex}
     
-    \small Source : site officiel d’IPROTEX \cite{iprotex_company}.
 \end{figure}
 
 \subsubsection{Activités d’IPROTEX Tunisie .}
@@ -112,11 +110,24 @@ Le fonctionnement continu des équipements associés à ces procédés constitue
 
 Le projet consiste à concevoir et à développer une plateforme web de Gestion de la Maintenance Assistée par Ordinateur adaptée aux activités d’IPROTEX Tunisie. Cette plateforme centralise les informations relatives aux équipements et assure l’organisation, l’exécution et le suivi des opérations de maintenance.
 
-La solution couvre la gestion des utilisateurs, des machines et de leurs modules, des documents techniques, des plans de maintenance préventive, des interventions correctives, des ordres de travail et des pièces de rechange. Elle intègre également le suivi des stocks, les notifications, les rapports et les tableaux de bord.
+\clearpage
 
-La plateforme prend en charge trois profils principaux : l’administrateur, l’opérateur et le technicien. Une gestion des autorisations fondée sur les rôles permet à chaque utilisateur d’accéder uniquement aux données et aux fonctionnalités correspondant à ses responsabilités.
+\subsubsection{Modules fonctionnels de la plateforme}
 
-Le projet comporte également un mécanisme de surveillance en temps réel reposant sur la réception de données provenant d’équipements connectés. Un service indépendant de détection d’anomalies analyse certaines données techniques et soumet ses résultats à la validation des administrateurs ou des techniciens. Cette fonctionnalité constitue une aide à la décision et ne remplace pas l’expertise humaine.
+Pour présenter le périmètre de la solution avant le détail des besoins, ses fonctions sont regroupées en modules complémentaires :
+
+\begin{itemize}
+    \item \textbf{Utilisateurs et accès :} gère les comptes, l’authentification, les profils et les autorisations. Les droits d’accès dépendent du rôle de l’utilisateur : administrateur, technicien ou opérateur.
+    \item \textbf{Gestion des machines et des équipements :} permet à l’administrateur de créer et de maintenir le référentiel des machines, leurs types, leurs numéros de série et leurs états. Une machine peut être décomposée en modules et sous-modules, auxquels sont associés des composants ou des capteurs. Sa fiche rassemble les documents techniques et l’historique des opérations ; les techniciens et les opérateurs consultent les informations autorisées.
+    \item \textbf{Maintenance préventive :} organise les plans, les échéances, les tâches et les listes de contrôle. Les interventions réalisées sont soumises à validation, puis la prochaine échéance est calculée.
+    \item \textbf{Maintenance corrective et ordres de travail :} enregistre les pannes, permet l’affectation des interventions et suit les ordres de travail jusqu’à leur clôture. Les comptes rendus et les pièces utilisées sont rattachés à l’intervention.
+    \item \textbf{Stocks et pièces :} gère le catalogue des pièces, les demandes, les quantités disponibles, les consommations et les mouvements de stock.
+    \item \textbf{Surveillance et détection des anomalies :} collecte les mesures des équipements connectés, assure leur suivi en temps réel et analyse les données techniques. Les anomalies détectées sont enregistrées et soumises à une validation humaine.
+    \item \textbf{Pilotage et rapports :} regroupe les notifications, le calendrier, les tableaux de bord, les indicateurs de performance et la génération de rapports.
+\end{itemize}
+
+Le référentiel des machines sert de base commune : les plans, les pannes, les interventions, les documents techniques et les mesures sont rattachés à la machine concernée ou, si nécessaire, à l’un de ses modules.
+
 
 \subsubsection{Objectif général du projet}
 
@@ -172,7 +183,7 @@ Les plans étudiés montrent que l’entreprise dispose déjà de procédures pr
     \item le plan de bobinage porte notamment sur les guides, les freins de fil, les courroies, les systèmes pneumatiques, les dispositifs de ventilation et les niveaux d’huile.
 \end{itemize}
 
-Les opérations détaillées, leurs fréquences et les illustrations correspondantes seront exploitées dans le Sprint consacré à la maintenance préventive. Les documents complets peuvent être placés en annexe afin de ne pas alourdir le corps du rapport.
+Les opérations détaillées, leurs fréquences et les illustrations correspondantes seront exploitées dans le Sprint consacré à la maintenance préventive.
 
 L’entreprise dispose également d’un référentiel codifié des pannes, d’une liste des machines industrielles et de listes de pièces de rechange. Le référentiel des pannes associe les défaillances à des codes et à des informations utiles au suivi de la maintenance corrective et au calcul du temps moyen de réparation. La liste des machines contient les principales caractéristiques des équipements, tandis que les fichiers de pièces de rechange renseignent notamment les désignations, les quantités, les seuils minimaux, les fournisseurs et les emplacements de stockage.
 
@@ -195,7 +206,7 @@ D’autres acteurs, tels que OneTech Business Solutions et le CETIME, contribuen
 
 SAP S/4HANA Asset Management assure la gestion des équipements, des demandes d’intervention, des plans préventifs, des ordres de travail, des ressources et des coûts. Son principal avantage réside dans son intégration avec les autres composants de l’écosystème SAP \cite{sap_asset_management}.
 
-Fiix CMMS et UpKeep sont des solutions accessibles dans le Cloud. Elles prennent en charge les actifs, les ordres de travail, la maintenance préventive, les stocks, les rapports et l’accès mobile. Leur utilisation facilite le travail sur le terrain, mais implique une dépendance envers le fournisseur, les formules d’abonnement et les possibilités de personnalisation offertes par le produit \cite{fiix_cmms,fiix_pricing,upkeep_cmms}.
+Fiix CMMS et UpKeep sont des solutions accessibles via le Cloud. Elles prennent en charge les actifs, les ordres de travail, la maintenance préventive, les stocks, les rapports et l’accès mobile. Leur utilisation facilite le travail sur le terrain, mais implique une dépendance envers le fournisseur, les formules d’abonnement et les possibilités de personnalisation offertes par le produit \cite{fiix_cmms,fiix_pricing,upkeep_cmms}.
 
 La figure~\ref{fig:logos-solutions-gmao} présente les identités visuelles des principales solutions GMAO étudiées.
 
@@ -236,8 +247,8 @@ La figure~\ref{fig:logos-solutions-gmao} présente les identités visuelles des 
     \caption{Logos des principales solutions GMAO étudiées}
     \label{fig:logos-solutions-gmao}
 
-    \small Sources : sites officiels de CARL Source, IBM Maximo, SAP, Fiix et UpKeep.
 \end{figure}
+\nocite{carl,ibm_maximo,sap_asset_management,fiix_cmms,upkeep_cmms}
 
 \subsubsection{Critique de l’existant}
 
@@ -357,21 +368,21 @@ Le suivi quotidien a été réalisé individuellement, tandis que des échanges 
 Le projet comprend un Sprint 0 consacré à l’analyse et à la préparation, suivi de sept Sprints de réalisation :
 
 \begin{itemize}
-    \item \textbf{Sprint 0 -- Analyse et spécification des besoins :} identification des acteurs, définition des besoins, élaboration du Product Backlog et choix de l’architecture ;
+    \item \textbf{Sprint 0 -- Analyse et spécification des besoins :} identification des acteurs,recueil et définition des besoins, élaboration du Product Backlog et choix de l’architecture ;
 
-    \item \textbf{Sprint 1 -- Authentification et gestion des accès :} gestion des comptes, des profils, des rôles et des autorisations ;
+    \item \textbf{Sprint 1 -- Authentification et gestion des accès :} mise en place du mécanisme d’authentification et administration des comptes utilsateurs, des profils ;
 
-    \item \textbf{Sprint 2 -- Gestion des machines et des équipements :} gestion des machines, des modules et des documents techniques ;
+    \item \textbf{Sprint 2 -- Gestion des machines et des équipements :} suivi du parc des machines, des modules et des documents techniques associés ;
 
-    \item \textbf{Sprint 3 -- Maintenance préventive :} gestion des plans, des occurrences et des listes de contrôle ;
+    \item \textbf{Sprint 3 -- Maintenance préventive :} élaboration des plans de maintenace, définition des occurences et des listes de contrôle ;
 
     \item \textbf{Sprint 4 -- Maintenance corrective et ordres de travail :} traitement des pannes, des interventions et du cycle de vie des ordres de travail ;
 
-    \item \textbf{Sprint 5 -- Stocks, rapports et tableaux de bord :} gestion des pièces, des mouvements de stock, des notifications, des rapports et des indicateurs ;
+    \item \textbf{Sprint 5 -- Stocks, rapports et tableaux de bord :} suivi des pièces de rechange, des mouvements de stock, des notifications, des rapports et des indicateurs ;
 
     \item \textbf{Sprint 6 -- Surveillance et maintenance prédictive :} communication avec les équipements connectés, suivi en temps réel et analyse des anomalies ;
 
-    \item \textbf{Sprint 7 -- Déploiement, supervision et DevSecOps :} automatisation des contrôles, déploiement, surveillance et sécurisation de la plateforme.
+    \item \textbf{Sprint 7 -- Déploiement, supervision et DevSecOps :} automatisation des contrôles, mise en place du processus de déploiement, surveillance et sécurisation de la plateforme.
 \end{itemize}
 
 Cette organisation permet de traiter progressivement les différentes dimensions fonctionnelles et techniques du projet tout en conservant une cohérence entre les besoins, la conception, la réalisation et la validation.
@@ -383,7 +394,7 @@ Ce chapitre a présenté l’organisme d’accueil, le contexte industriel et la
 
 L’analyse de solutions nationales et internationales a permis d’identifier les principales fonctionnalités d’une GMAO ainsi que les contraintes liées à leur adaptation au contexte d’IPROTEX Tunisie. Ces constats ont justifié le développement d’une solution centralisée intégrant les équipements, les opérations préventives et correctives, les ordres de travail et les pièces de rechange.
 
-Enfin, la démarche agile adoptée et le découpage du projet en Sprints ont été présentés. Le chapitre suivant, intitulé « Analyse et spécification des besoins », détaille les acteurs, les besoins fonctionnels et non fonctionnels, le Product Backlog et l’architecture générale de la plateforme.
+Enfin, la démarche agile adoptée et le découpage du projet en Sprints ont été présentés. Le chapitre suivant détaille les acteurs, les besoins fonctionnels et non fonctionnels, le Product Backlog et l’architecture générale de la plateforme.
 
 \clearpage
 
@@ -420,7 +431,7 @@ Authentification, approbation des comptes, gestion des profils, des rôles et de
 \hline
 
 Équipements et documents &
-Gestion des machines, des modules, des composants, des historiques et des documents techniques \\
+Gestion des machines, des modules des machines, des composants, des historiques et des documents techniques \\
 \hline
 
 Maintenance préventive &
@@ -439,17 +450,17 @@ Pilotage &
 Notifications, rapports, calendrier, tableaux de bord et indicateurs de performance \\
 \hline
 
-Surveillance et prédiction &
+Surveillance et Détection &
 Collecte des données, supervision en temps réel, analyse des anomalies et validation humaine \\
 \hline
 \end{tabularx}
 \end{table}
 
-L’accès à ces fonctionnalités est contrôlé selon le rôle de l’utilisateur. Le système distingue principalement l’administrateur, l’opérateur et le technicien. Il communique également avec des services externes nécessaires à la messagerie, au stockage des documents, à la surveillance des équipements et à l’analyse des anomalies.
+L’accès aux fonctionnalités est déterminé par le rôle attribué à chaque utilisateur. La plateforme échange également avec des services externes pour assurer la messagerie, le stockage des documents, la surveillance des équipements et l’analyse des anomalies.
 
 \subsection{Identification des acteurs}
 
-La plateforme distingue trois acteurs humains principaux : l’administrateur, le technicien et l’opérateur. Chaque acteur dispose de fonctionnalités et de droits d’accès correspondant à ses responsabilités dans le processus de maintenance.
+Les acteurs humains sont l’administrateur, le technicien et l’opérateur. Le tableau suivant présente leurs principales responsabilités dans le processus de maintenance.
 
 \begin{table}[H]
 \centering
@@ -466,7 +477,7 @@ Gérer et approuver les comptes utilisateurs ; administrer les machines, les mod
 \hline
 
 Technicien &
-Consulter et prendre en charge les ordres de travail ; démarrer, suspendre, reprendre et clôturer les interventions ; renseigner les opérations et les pièces utilisées ; traiter les demandes de pièces ; consulter les historiques ; valider les interventions et les résultats d’analyse nécessitant une expertise humaine. \\
+Consulter et prendre en charge les ordres de travail ; démarrer, suspendre, reprendre et clôturer les interventions ; renseigner les opérations et les pièces utilisées ; traiter les demandes de pièces ; consulter les historiques ; valider les interventions et les résultats d’analyse . \\
 \hline
 
 Opérateur &
@@ -494,7 +505,7 @@ Les besoins fonctionnels décrivent les services proposés aux utilisateurs. Ils
 Le système doit permettre :
 
 \begin{itemize}
-    \item l’inscription et l’authentification locale des utilisateurs ;
+    \item l’inscription et l’authentification des utilisateurs ;
     \item l’authentification à l’aide d’un compte Google ;
     \item la vérification de l’adresse électronique ;
     \item la récupération et la réinitialisation du mot de passe ;
@@ -509,10 +520,10 @@ Le système doit permettre :
 
 \begin{itemize}
     \item la gestion des machines, de leurs types et de leurs caractéristiques ;
-    \item la gestion des modules, des types de modules et de leurs composants ;
-    \item la consultation de la fiche et de l’historique de chaque machine ;
-    \item l’ajout, la consultation, le remplacement et le versionnement des documents ;
-    \item l’association des manuels et des documents techniques aux équipements.
+    \item la gestion des modules des machines, des types de modules et de leurs composants ;
+    \item la consultation, pour chaque machine, d’une fiche structurée sur le modèle de la fiche utilisée chez IPROTEX Tunisie. Elle présente les caractéristiques de l’équipement, ses modules, les documents associés et l’historique des interventions et des ordres de travail ;
+    \item l’ajout, la consultation, le remplacement et le versionnement des documents liés à une machine, avec conservation des versions précédentes et suivi de leur validation, publication ou archivage ;
+    \item l’association à chaque équipement de ses manuels d’utilisation, notices, procédures d’intervention et autres documents techniques, consultables depuis la fiche machine ou l’espace documentaire.
 \end{itemize}
 
 \paragraph{Maintenance préventive}
@@ -522,7 +533,7 @@ Le système doit permettre :
 \begin{itemize}
     \item la création et l’importation des plans de maintenance préventive ;
     \item la gestion des tâches et des listes de contrôle ;
-    \item la planification de la première occurrence ;
+    \item la planification automatique des occurrences suivantes, calculées selon la périodicité du plan à partir de la date de la dernière intervention validée ;
     \item l’exécution et la soumission des interventions par l’opérateur ;
     \item la validation des interventions par un technicien ou un administrateur ;
     \item la génération automatique de la prochaine échéance après validation ;
@@ -580,11 +591,11 @@ Le système doit permettre :
     \item la visualisation en temps réel de l’état des machines ;
     \item le lancement d’une analyse ponctuelle ou groupée des anomalies ;
     \item l’enregistrement des scores, des niveaux de risque et des raisons détectées ;
-    \item la génération de notifications en cas d’anomalie persistante ;
-    \item la confirmation ou le rejet des résultats par un administrateur ou un technicien.
+    \item la génération de notifications en cas d’anomalie ;
+    \item la confirmation des résultats par un administrateur ou un technicien.
 \end{itemize}
 
-Le système propose également un assistant fondé sur l’intelligence artificielle. Cette intégration est optionnelle et dépend de l’activation du service ainsi que de la configuration d’un fournisseur externe.
+Le système propose également un assistant fondé sur l’intelligence artificielle.
 
 
 \subsubsection{Besoins non fonctionnels}
@@ -620,14 +631,14 @@ Les besoins non fonctionnels définissent les propriétés de qualité et les co
 
 \subsection{Diagramme global des cas d’utilisation}
 
-Le diagramme global des cas d’utilisation présente les services attendus par les acteurs, et non l’organisation interne du logiciel. Les acteurs sont placés à l’extérieur de la frontière du système, tandis que chaque ellipse exprime un objectif observable (« s’authentifier », « gérer », « superviser », etc.). Les relations entre acteur et cas d’utilisation sont des associations ; les relations \texttt{include} sont réservées aux comportements obligatoires réutilisés et les relations \texttt{extend} aux comportements optionnels.
+Le diagramme global des cas d’utilisation présente les services attendus par les acteurs, et non l’organisation interne du logiciel. Les trois acteurs humains principaux — administrateur, technicien et opérateur — sont placés à gauche de la frontière du système et généralisent l’acteur abstrait « Utilisateur authentifié », qui regroupe les fonctions communes de connexion, de gestion du profil et de consultation du tableau de bord. Cette généralisation représente l’héritage des fonctions communes : l’administrateur n’est pas le généraliseur de l’opérateur ni du technicien. Sur le plan fonctionnel, l’administrateur configure les référentiels, organise les plans et les affectations et pilote les stocks ; le technicien traite les ordres de travail, demande des pièces et valide les interventions ; l’opérateur signale les pannes et exécute les tâches qui lui sont affectées. Le diagramme rend ainsi visibles leurs responsabilités distinctes. Chaque ellipse exprime un objectif observable, tandis que les relations entre acteur et cas d’utilisation sont des associations ; les relations \texttt{include} sont réservées aux comportements obligatoires réutilisés et les relations \texttt{extend} aux comportements optionnels.
 
-Le diagramme de la figure~\ref{fig:global-use-case} est construit à partir de l’audit fonctionnel de la plateforme et respecte la notation UML 2.5.1 \cite{uml251}. Afin de préserver sa lisibilité, seuls les objectifs principaux sont représentés. Les cas détaillés par acteur sont présentés dans les figures suivantes, tandis que les scénarios sont décrits dans les Sprints correspondants.
+Le diagramme de la figure~\ref{fig:global-use-case} respecte la notation UML 2.5.1 \cite{uml251}. Afin de préserver sa lisibilité, seuls les objectifs principaux sont représentés. Les cas détaillés par acteur sont présentés dans les figures suivantes, tandis que les scénarios sont décrits dans les Sprints correspondants.
 
 \begin{landscape}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.98\linewidth,height=0.84\textheight,keepaspectratio]{figures/global-use-case-overview.png}
+    \includegraphics[width=1.08\linewidth,height=0.92\textheight,keepaspectratio]{figures/global-use-case-overview.png}
     \caption{Diagramme global des cas d’utilisation de la plateforme GMAO}
     \label{fig:global-use-case}
 \end{figure}

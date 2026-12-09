@@ -1,90 +1,71 @@
 @startuml
+' Semantic UML source; draw_global_use_case_overview.py applies the fixed report layout.
 left to right direction
 skinparam shadowing false
-skinparam packageStyle rectangle
-skinparam actorStyle awesome
-skinparam linetype ortho
-skinparam nodesep 8
-skinparam ranksep 45
+skinparam monochrome true
 skinparam defaultFontName Arial
-skinparam defaultFontSize 40
-skinparam titleFontSize 40
-skinparam legendFontSize 40
-skinparam ArrowThickness 2.2
+skinparam defaultFontSize 20
+skinparam packageStyle folder
+skinparam actorStyle stickman
+skinparam linetype ortho
 skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #333333
-  ArrowColor #333333
-  FontSize 40
-}
-skinparam rectangle {
-  BackgroundColor #FBFBFB
-  BorderColor #777777
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
 }
 
-title Diagramme global des cas d'utilisation
-
+actor "Utilisateur authentifié" as U <<abstract>>
 actor "Administrateur" as A
-actor "Technicien" as T
 actor "Opérateur" as O
+actor "Technicien" as T
 
-rectangle "Plateforme GMAO d'IPROTEX Tunisie" {
+A --|> U
+O --|> U
+T --|> U
 
-  package "Administration" {
-    usecase "Gérer les utilisateurs" as UC1
-    usecase "Gérer les équipements\net les référentiels" as UC2
-    usecase "Gérer les documents\ntechniques" as UC3
+rectangle "Plateforme GMAO d’IPROTEX Tunisie" {
+  package "Fonctions communes" {
+    usecase "S’authentifier et gérer son profil" as UC0
+    usecase "Consulter le tableau de bord" as UC1
   }
-
-  package "Maintenance" {
-    usecase "Gérer les plans\npréventifs" as UC4
-    usecase "Exécuter une intervention\npréventive" as UC5
-    usecase "Renseigner la liste\nde contrôle" as UC6
-    usecase "Signaler une panne" as UC7
-    usecase "Créer l'ordre de travail\ncorrectif" as UC8
-    usecase "Créer et affecter\nun ordre de travail" as UC9
-    usecase "Traiter un ordre\nde travail" as UC10
-    usecase "Valider une\nintervention" as UC11
-    usecase "Générer la prochaine\néchéance préventive" as UC12
+  package "Administration et gestion du parc" {
+    usecase "Gérer les utilisateurs et les rôles" as UC2
+    usecase "Gérer les machines, modules et référentiels" as UC3
+    usecase "Gérer les documents techniques" as UC4
+    usecase "Structurer les plans préventifs" as UC5
+    usecase "Créer et affecter les ordres de travail" as UC6
+    usecase "Gérer les stocks et les pièces" as UC7
   }
-
-  package "Stocks et suivi" {
-    usecase "Gérer les stocks\net les pièces" as UC13
-    usecase "Demander des pièces" as UC14
-    usecase "Consulter le tableau\nde bord" as UC15
+  package "Opérations de l’opérateur" {
+    usecase "Signaler une panne" as UC8
+    usecase "Créer l’ordre de travail correctif" as UC9
+    usecase "Exécuter l’intervention préventive affectée" as UC10
+    usecase "Renseigner la liste de contrôle" as UC11
+  }
+  package "Interventions techniques" {
+    usecase "Traiter un ordre de travail" as UC12
+    usecase "Demander des pièces" as UC13
+    usecase "Valider une intervention" as UC14
+    usecase "Planifier automatiquement l’échéance suivante" as UC15
   }
 }
 
-A --> UC1
-A --> UC2
-A --> UC3
-A --> UC4
-A --> UC9
-A --> UC11
-A --> UC13
-A --> UC15
+U -- UC0
+U -- UC1
+A -- UC2
+A -- UC3
+A -- UC4
+A -- UC5
+A -- UC6
+A -- UC7
+A -- UC14
+O -- UC8
+O -- UC10
+T -- UC12
+T -- UC13
+T -- UC14
 
-T -up-> UC10
-T -up-> UC11
-T -up-> UC14
-T -up-> UC15
-
-O --> UC4
-O --> UC5
-O --> UC7
-O --> UC14
-O --> UC15
-
-' --- Relations entre cas d'utilisation ---
-UC5 ..> UC6  : <<include>>
-UC7 ..> UC8  : <<include>>
-UC12 ..> UC11 : <<extend>>
-UC14 ..> UC10 : <<extend>>
-
-legend right
-  <<include>> : comportement obligatoire
-  <<extend>>  : comportement conditionnel,
-                 déclenché dans certains cas
-end legend
-
+UC8 ..> UC9 : «include»
+UC10 ..> UC11 : «include»
+UC15 ..> UC14 : «extend» [plan préventif actif]
 @enduml
