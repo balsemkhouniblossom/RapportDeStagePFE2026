@@ -1,43 +1,43 @@
 @startuml
 top to bottom direction
 skinparam shadowing false
-skinparam packageStyle rectangle
 skinparam linetype ortho
-skinparam nodesep 28
-skinparam ranksep 35
-
-actor "Équipement IoT / Machine" as Device
-actor "Planificateur automatique" as Scheduler
-
-rectangle "Plateforme GMAO" {
-  package "Équipements connectés" {
-    usecase "Recevoir le heartbeat\nde l’équipement" as Heartbeat
-    usecase "Ingérer la télémétrie\nde l’équipement" as Telemetry
-    usecase "Ingérer une panne\nde l’équipement" as DeviceFault
-    usecase "Collecter les mesures\nde la machine" as Measures
-    usecase "Diffuser les événements\nen temps réel" as Realtime
-  }
-  package "Traitements planifiés" {
-    usecase "Générer la prochaine\néchéance" as NextDue
-    usecase "Générer les notifications\nautomatiques" as Notifications
-    usecase "Surveiller les alertes\ndes capteurs" as Alerts
-    usecase "Mettre à jour les KPI\nautomatiquement" as KPI
-    usecase "Exécuter les rapports\nplanifiés" as Reports
-  }
+skinparam nodesep 22
+skinparam ranksep 26
+skinparam defaultFontSize 14
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #334155
 }
-
-Device --> Heartbeat
-Device --> Telemetry
-Device --> DeviceFault
-Device --> Measures
-Heartbeat ..> Realtime : <<include>>
-Telemetry ..> Realtime : <<include>>
-DeviceFault ..> Realtime : <<include>>
-
-Scheduler --> NextDue
-Scheduler --> Notifications
-Scheduler --> Alerts
-Scheduler --> KPI
-Scheduler --> Reports
+actor "Équipement connecté" as Device
+actor "Planificateur automatique" as Scheduler
+rectangle "Plateforme GMAO" {
+  usecase "Recevoir la télémétrie et les mesures" as Telemetry
+  usecase "Recevoir les états de connexion" as Heartbeat
+  usecase "Recevoir les signalements de panne" as Faults
+  usecase "Diffuser les événements en temps réel" as Events
+  usecase "Calculer automatiquement la prochaine échéance" as DueDate
+  usecase "Générer les notifications" as Notifications
+  usecase "Surveiller les alertes des capteurs" as Alerts
+  usecase "Actualiser les indicateurs et rapports planifiés" as Reports
+}
+Device -- Telemetry
+Device -- Heartbeat
+Device -- Faults
+Scheduler -- DueDate
+Scheduler -- Notifications
+Scheduler -- Alerts
+Scheduler -- Reports
+Telemetry ..> Events : <<include>>
+Heartbeat ..> Events : <<include>>
+Faults ..> Events : <<include>>
 Alerts ..> Notifications : <<include>>
+Telemetry -[hidden]down-> Heartbeat
+Heartbeat -[hidden]down-> Faults
+Faults -[hidden]down-> Events
+Events -[hidden]down-> DueDate
+DueDate -[hidden]down-> Notifications
+Notifications -[hidden]down-> Alerts
+Alerts -[hidden]down-> Reports
 @enduml

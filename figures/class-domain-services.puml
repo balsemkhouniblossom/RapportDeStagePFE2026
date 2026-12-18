@@ -4,7 +4,6 @@ skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
-title Principaux services metier du backend
 package "Acces et maintenance" #E0F2FE {
  class AuthService <<service>>
  class WorkOrdersService <<service>>
@@ -35,7 +34,6 @@ package "Pilotage" #FFEDD5 {
  class DynamicContentTranslationService <<service>>
  class AutomationSchedulerService <<service>>
 }
-' Force les domaines a s'empiler pour exploiter la hauteur de la page paysage.
 AuthService -[hidden]down-> StockMovementsService
 StockMovementsService -[hidden]down-> DevicesService
 DevicesService -[hidden]down-> ReportsService
@@ -48,6 +46,38 @@ AutomationSchedulerService ..> WorkOrdersService
 AutomationSchedulerService ..> ReportSchedulerService
 AutomationSchedulerService ..> PredictiveMaintenanceService
 AutomationSchedulerService ..> NotificationCenterService
+
+AuthService -[hidden]down-> WorkOrderReportService
+WorkOrderReportService -[hidden]down-> MttrSourceService
+MttrSourceService -[hidden]down-> StockMovementsService
+StockMovementsService -[hidden]down-> KnowledgeBaseService
+KnowledgeBaseService -[hidden]down-> TelemetryIngestionService
+TelemetryIngestionService -[hidden]down-> PredictiveMaintenanceService
+PredictiveMaintenanceService -[hidden]down-> AiAnomalyService
+AiAnomalyService -[hidden]down-> ImsInferenceService
+ImsInferenceService -[hidden]down-> ReportSchedulerService
+ReportSchedulerService -[hidden]down-> DynamicContentTranslationService
+WorkOrdersService -[hidden]down-> MaintenancePlansService
+MaintenancePlansService -[hidden]down-> MttrCalculationService
+MttrCalculationService -[hidden]down-> DocumentsService
+DocumentsService -[hidden]down-> DevicesService
+DevicesService -[hidden]down-> LiveStatusService
+LiveStatusService -[hidden]down-> AiAssistantService
+AiAssistantService -[hidden]down-> AiAnomalyFastApiClient
+AiAnomalyFastApiClient -[hidden]down-> ReportsService
+ReportsService -[hidden]down-> NotificationCenterService
+NotificationCenterService -[hidden]down-> AutomationSchedulerService
+AuthService -[hidden]right-> WorkOrdersService
+WorkOrderReportService -[hidden]right-> MaintenancePlansService
+MttrSourceService -[hidden]right-> MttrCalculationService
+StockMovementsService -[hidden]right-> DocumentsService
+KnowledgeBaseService -[hidden]right-> DevicesService
+TelemetryIngestionService -[hidden]right-> LiveStatusService
+PredictiveMaintenanceService -[hidden]right-> AiAssistantService
+AiAnomalyService -[hidden]right-> AiAnomalyFastApiClient
+ImsInferenceService -[hidden]right-> ReportsService
+ReportSchedulerService -[hidden]right-> NotificationCenterService
+DynamicContentTranslationService -[hidden]right-> AutomationSchedulerService
 @enduml
 
 

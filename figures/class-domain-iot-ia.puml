@@ -1,10 +1,9 @@
 ﻿@startuml
-left to right direction
+top to bottom direction
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
-title IoT, supervision, maintenance predictive et intelligence artificielle
 package "IoT et supervision" #E0F2FE {
  class Machine
  class Module
@@ -66,6 +65,27 @@ Capteur "0..1" -- "0..*" AiAnomalyAnalysis
 User "1" -- "0..*" AiAnomalyAnalysis : demande / validation
 AiAnomalyAnalysis "1" *-- "1" AiAnomalyComponentScores
 AiAnomalyAnalysis "1" *-- "1" AiAnomalyModelResponse
+
+Machine -[hidden]down-> Capteur
+Capteur -[hidden]down-> Device
+Device -[hidden]down-> FaultEvent
+FaultEvent -[hidden]down-> MachineHealthPrediction
+MachineHealthPrediction -[hidden]down-> AiInteraction
+AiInteraction -[hidden]down-> AiAnomalyAnalysis
+AiAnomalyAnalysis -[hidden]down-> AiAnomalyModelResponse
+Module -[hidden]down-> User
+User -[hidden]down-> Telemetry
+Telemetry -[hidden]down-> PredictionModelVersion
+PredictionModelVersion -[hidden]down-> PredictionExplanation
+PredictionExplanation -[hidden]down-> AiAssistantAnswer
+AiAssistantAnswer -[hidden]down-> AiAnomalyComponentScores
+Machine -[hidden]right-> Module
+Capteur -[hidden]right-> User
+Device -[hidden]right-> Telemetry
+FaultEvent -[hidden]right-> PredictionModelVersion
+MachineHealthPrediction -[hidden]right-> PredictionExplanation
+AiInteraction -[hidden]right-> AiAssistantAnswer
+AiAnomalyAnalysis -[hidden]right-> AiAnomalyComponentScores
 @enduml
 
 

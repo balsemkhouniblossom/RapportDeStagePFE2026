@@ -1,34 +1,37 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam shadowing false
-skinparam packageStyle rectangle
 skinparam linetype ortho
-skinparam nodesep 28
-skinparam ranksep 35
-
+skinparam nodesep 20
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #334155
+}
 actor "Passerelle temps réel" as Gateway
 actor "Service de messagerie" as Mail
 actor "Stockage de fichiers" as Storage
-actor "Assistant IA Gemini" as Gemini
-actor "Service IA anomalies\nIMS / FastAPI" as Anomaly
-
+actor "Assistant IA" as Assistant
+actor "Service d'analyse des anomalies" as Anomaly
 rectangle "Plateforme GMAO" {
-  usecase "Diffuser les événements\nen temps réel" as Realtime
-  usecase "Envoyer les courriels\ntransactionnels" as Email
-  usecase "Téléverser ou remplacer\nun document" as Upload
-  usecase "Consulter un document\nou son aperçu" as View
-  usecase "Proposer des\nrecommandations IA" as Recommend
-  usecase "Rafraîchir une prédiction" as Refresh
-  usecase "Entraîner le modèle\nprédictif" as Train
-  usecase "Exécuter l’inférence\ndéterministe" as Infer
+  usecase "Diffuser les événements temps réel" as Events
+  usecase "Envoyer les courriels transactionnels" as Email
+  usecase "Téléverser et consulter les documents" as Documents
+  usecase "Produire des recommandations de maintenance" as Recommendations
+  usecase "Actualiser une prédiction" as Prediction
+  usecase "Exécuter une analyse d'anomalies" as Analysis
 }
-
-Gateway --> Realtime
-Mail --> Email
-Storage --> Upload
-Storage --> View
-Gemini --> Recommend
-Gemini --> Refresh
-Gemini --> Train
-Anomaly --> Infer
+Gateway -- Events
+Mail -- Email
+Storage -- Documents
+Assistant -- Recommendations
+Assistant -- Prediction
+Anomaly -- Analysis
+Events -[hidden]down-> Email
+Email -[hidden]down-> Documents
+Documents -[hidden]down-> Recommendations
+Recommendations -[hidden]down-> Prediction
+Prediction -[hidden]down-> Analysis
 @enduml

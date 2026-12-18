@@ -1,11 +1,10 @@
 ﻿@startuml
-left to right direction
+top to bottom direction
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
-title Lubrification, pannes, notifications, rapports et automatisation
-package "Maintenance auxiliaire" #DCFCE7 {
+package "Pannes et lubrification" #DCFCE7 {
  class Module
  class Machine
  class WorkOrder
@@ -52,6 +51,26 @@ User "1" -- "0..*" GeneratedReport
 ScheduledReport "0..1" -- "0..*" GeneratedReport
 User "1" -- "0..*" ScheduledReport
 User "1" -- "0..*" SavedView
+
+Module -[hidden]down-> WorkOrder
+WorkOrder -[hidden]down-> Lubrifiant
+Lubrifiant -[hidden]down-> Panne
+Panne -[hidden]down-> Notification
+Notification -[hidden]down-> GeneratedReport
+GeneratedReport -[hidden]down-> SavedView
+Machine -[hidden]down-> User
+User -[hidden]down-> LubrificationLog
+LubrificationLog -[hidden]down-> PanneSolution
+PanneSolution -[hidden]down-> TranslationCache
+TranslationCache -[hidden]down-> ScheduledReport
+ScheduledReport -[hidden]down-> AutomationJobLock
+Module -[hidden]right-> Machine
+WorkOrder -[hidden]right-> User
+Lubrifiant -[hidden]right-> LubrificationLog
+Panne -[hidden]right-> PanneSolution
+Notification -[hidden]right-> TranslationCache
+GeneratedReport -[hidden]right-> ScheduledReport
+SavedView -[hidden]right-> AutomationJobLock
 @enduml
 
 

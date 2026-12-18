@@ -456,7 +456,7 @@ Collecte des données, supervision en temps réel, analyse des anomalies et vali
 \end{tabularx}
 \end{table}
 
-L’accès aux fonctionnalités est déterminé par le rôle attribué à chaque utilisateur. La plateforme échange également avec des services externes pour assurer la messagerie, le stockage des documents, la surveillance des équipements et l’analyse des anomalies.
+La plateforme s’appuie sur des services externes pour assurer la messagerie, le stockage des documents, la surveillance des équipements et l’analyse des anomalies.
 
 \subsection{Identification des acteurs}
 
@@ -595,7 +595,7 @@ Le système doit permettre :
     \item la confirmation des résultats par un administrateur ou un technicien.
 \end{itemize}
 
-Le système propose également un assistant fondé sur l’intelligence artificielle.
+L’assistant d’intelligence artificielle exploite le contexte de maintenance pour proposer des pistes de diagnostic et des recommandations correctives.
 
 
 \subsubsection{Besoins non fonctionnels}
@@ -642,22 +642,13 @@ Le diagramme de la figure~\ref{fig:global-use-case} respecte la notation UML 2.5
     \caption{Diagramme global des cas d’utilisation de la plateforme GMAO}
     \label{fig:global-use-case}
 \end{figure}
-Après cette vue d’ensemble, les figures suivantes détaillent les cas d’utilisation par acteur, à commencer par les fonctions communes de l’opérateur (figure~\ref{fig:uc-acces-commun}).
 \end{landscape}
 
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/acces-commun.png}
-    \caption{Cas d’utilisation communs de l’opérateur}
-    \label{fig:uc-acces-commun}
-\end{figure}
-
-\clearpage
-\begin{figure}[H]
-    \centering
     \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/administrateur-referentiels.png}
-    \caption{Cas d’utilisation de l’administrateur -- utilisateurs, machines et maintenance préventive}
+    \caption{Gestion des comptes, des équipements et de la maintenance préventive}
     \label{fig:uc-administrateur-referentiels}
 \end{figure}
 
@@ -665,7 +656,7 @@ Après cette vue d’ensemble, les figures suivantes détaillent les cas d’uti
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/administrateur-operations.png}
-    \caption{Cas d’utilisation de l’administrateur -- ordres de travail, pannes, stocks et documents}
+    \caption{Gestion des ordres de travail, des stocks et des documents}
     \label{fig:uc-administrateur-operations}
 \end{figure}
 
@@ -673,41 +664,51 @@ Après cette vue d’ensemble, les figures suivantes détaillent les cas d’uti
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/administrateur-2.png}
-    \caption{Cas d’utilisation de l’administrateur -- supervision, prédiction et anomalies}
+    \caption{Supervision, prédiction et analyse des anomalies}
     \label{fig:uc-administrateur-2}
 \end{figure}
 
 \clearpage
 \begin{figure}[H]
     \centering
+    \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/acces-commun.png}
+    \caption{Fonctions communes d’accès au compte et de consultation}
+    \label{fig:uc-acces-commun}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/operateur.png}
-    \caption{Cas d’utilisation détaillés de l’opérateur}
+    \caption{Suivi des équipements et interventions de l’opérateur}
     \label{fig:uc-operateur}
 \end{figure}
 
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\textwidth,height=0.70\textheight,keepaspectratio]{figures/use-cases/technicien.png}
-    \caption{Cas d’utilisation détaillés du technicien}
+    \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/technicien.png}
+    \caption{Interventions et validations du technicien}
     \label{fig:uc-technicien}
 \end{figure}
 
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.90\textwidth,height=0.14\textheight,keepaspectratio]{figures/use-cases/equipements-automatisation.png}
-    \caption{Interactions avec les équipements connectés et les traitements automatiques}
+    \includegraphics[width=0.94\textwidth,height=0.68\textheight,keepaspectratio]{figures/use-cases/equipements-automatisation.png}
+    \caption{Équipements connectés et traitements automatiques}
     \label{fig:uc-equipements-automatisation}
 \end{figure}
 
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\textwidth,height=0.78\textheight,keepaspectratio]{figures/use-cases/services-externes.png}
-    \caption{Interactions avec les services externes de la plateforme}
+    \includegraphics[width=0.94\textwidth,height=0.72\textheight,keepaspectratio]{figures/use-cases/services-externes.png}
+    \caption{Services externes de la plateforme}
     \label{fig:uc-services-externes}
 \end{figure}
 
+Les figures~\ref{fig:uc-administrateur-referentiels} à~\ref{fig:uc-administrateur-2} détaillent les responsabilités de l’administrateur ; les figures~\ref{fig:uc-acces-commun} et~\ref{fig:uc-operateur} présentent les fonctions communes et le rôle de l’opérateur ; la figure~\ref{fig:uc-technicien} présente les interventions du technicien. Les figures~\ref{fig:uc-equipements-automatisation} et~\ref{fig:uc-services-externes} montrent les échanges avec les équipements connectés et les services externes.
 
 \subsection{Pilotage du projet avec Scrum}
 
@@ -1172,58 +1173,61 @@ Les analyses d’anomalies sont associées à une machine et, lorsqu’il est id
 
 MongoDB étant une base orientée documents, les relations UML sont implémentées au moyen de références entre documents ou de données imbriquées selon les besoins du domaine. Les multiplicités décrivent le modèle métier attendu ; elles ne constituent pas une représentation directe des collections MongoDB.
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\linewidth,height=0.87\textheight,keepaspectratio]{figures/class-diagram-executive.png}
-    \caption{Diagramme de classes synthétique de la plateforme GMAO}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-diagram-executive.png}
+    \caption{Vue synthétique du modèle de classes}
     \label{fig:diagramme-classes}
 \end{figure}
-\end{landscape}
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.84\textheight,keepaspectratio]{figures/class-domain-identite-actifs.png}
-    \caption{Diagramme de classes -- identité, accès et actifs industriels}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-domain-identite-actifs.png}
+    \caption{Identité, accès et équipements}
     \label{fig:diagramme-classes-detaille-1}
 \end{figure}
+
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.84\textheight,keepaspectratio]{figures/class-domain-maintenance-stock.png}
-    \caption{Diagramme de classes -- maintenance, ordres de travail et stocks}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-domain-maintenance-stock.png}
+    \caption{Maintenance et gestion des stocks}
     \label{fig:diagramme-classes-detaille-2}
 \end{figure}
+
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.84\textheight,keepaspectratio]{figures/class-domain-documents.png}
-    \caption{Diagramme de classes -- documents et base de connaissances}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-domain-documents.png}
+    \caption{Documents techniques et base de connaissances}
     \label{fig:diagramme-classes-detaille-3}
 \end{figure}
+
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.84\textheight,keepaspectratio]{figures/class-domain-iot-ia.png}
-    \caption{Diagramme de classes -- IoT, prédiction et intelligence artificielle}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-domain-iot-ia.png}
+    \caption{Équipements connectés et analyses prédictives}
     \label{fig:diagramme-classes-detaille-4}
 \end{figure}
+
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.84\textheight,keepaspectratio]{figures/class-domain-pilotage.png}
-    \caption{Diagramme de classes -- maintenance auxiliaire, rapports et automatisation}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-domain-pilotage.png}
+    \caption{Pilotage et suivi des opérations}
     \label{fig:diagramme-classes-detaille-5}
 \end{figure}
+
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.84\textheight,keepaspectratio]{figures/class-domain-services.png}
-    \caption{Diagramme de classes -- principaux services métier du backend}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{figures/class-domain-services.png}
+    \caption{Services applicatifs du backend}
     \label{fig:diagramme-classes-detaille-6}
 \end{figure}
-\end{landscape}
 
 \iffalse
 

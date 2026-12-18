@@ -1,10 +1,9 @@
 ﻿@startuml
-left to right direction
+top to bottom direction
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
-title Identite, acces et actifs industriels
 package "Identite et acces" #E0F2FE {
  class User {
 +user_id: String
@@ -51,6 +50,23 @@ ModuleType "1" -- "0..*" Module
 Module "0..1" <-- "0..*" Module : parent
 Module "1" *-- "0..*" Capteur
 Capteur "1" *-- "0..*" Mesure
+
+User -[hidden]down-> ApprovalHistoryEntry
+ApprovalHistoryEntry -[hidden]down-> Counter
+Counter -[hidden]down-> Machine
+Machine -[hidden]down-> ModuleType
+ModuleType -[hidden]down-> Capteur
+GoogleAuthHistoryEntry -[hidden]down-> GoogleLoginExchange
+GoogleLoginExchange -[hidden]down-> MachineType
+MachineType -[hidden]down-> MachineLifecycleEntry
+MachineLifecycleEntry -[hidden]down-> Module
+Module -[hidden]down-> Mesure
+User -[hidden]right-> GoogleAuthHistoryEntry
+ApprovalHistoryEntry -[hidden]right-> GoogleLoginExchange
+Counter -[hidden]right-> MachineType
+Machine -[hidden]right-> MachineLifecycleEntry
+ModuleType -[hidden]right-> Module
+Capteur -[hidden]right-> Mesure
 @enduml
 
 

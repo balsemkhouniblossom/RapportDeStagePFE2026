@@ -2,78 +2,36 @@
 left to right direction
 skinparam shadowing false
 skinparam packageStyle rectangle
-skinparam actorStyle awesome
 skinparam linetype ortho
-skinparam nodesep 18
-skinparam ranksep 24
+skinparam nodesep 26
+skinparam ranksep 34
 skinparam defaultFontSize 15
 skinparam usecase {
   BackgroundColor #F8FAFC
   BorderColor #334155
   ArrowColor #334155
 }
-title Cas d'utilisation communs de l'opérateur
-actor "Opérateur" as Operator
+actor "Utilisateur authentifié" as User
 rectangle "Plateforme GMAO" {
-  package "Accès public" {
-    usecase "S'inscrire" as R
-    usecase "Vérifier l'adresse électronique" as VE
-    usecase "Se connecter" as L
-    usecase "Se connecter avec Google" as GL
-    usecase "Échanger le résultat Google" as GX
-    usecase "Mot de passe oublié" as FP
-    usecase "Vérifier le jeton de réinitialisation" as VT
-    usecase "Réinitialiser le mot de passe" as RP
-    usecase "Consulter l'état de santé de l'API" as H
+  package "Accés au compte" {
+    usecase "Créer un compte" as Register
+    usecase "Vérifier l'adresse électronique" as Verify
+    usecase "Se connecter" as Login
+    usecase "Réinitialiser le mot de passe" as Reset
   }
-  package "Fonctions communes authentifiées" {
-    usecase "Compléter le profil" as CP
-    usecase "Rafraîchir la session" as RF
-    usecase "Se déconnecter" as LO
-    usecase "Gérer son profil et sa photo" as PR
-    usecase "Consulter les notifications" as VN
-    usecase "Consulter le compteur non lu" as UN
-    usecase "Marquer les notifications comme lues" as RN
-    usecase "Supprimer les notifications" as DN
-    usecase "Gérer les vues sauvegardées" as SV
-    usecase "Gérer la base de connaissances" as KB
-    usecase "Consulter les suggestions de connaissance" as KS
-    usecase "Traduire le contenu dynamique avec cache" as TR
-    usecase "Demander un rapport exporté" as GR
-    usecase "Consulter ou télécharger les rapports" as DR
-    usecase "Gérer les rapports planifiés" as SR
+  package "Fonctions communes" {
+    usecase "Gérer son profil" as Profile
+    usecase "Consulter ses notifications" as Notifications
+    usecase "Consulter ses rapports" as Reports
+    usecase "Gérer ses vues enregistrées" as Views
   }
 }
-Operator --> R
-Operator --> VE
-Operator --> L
-Operator --> GL
-Operator --> GX
-Operator --> FP
-Operator --> VT
-Operator --> RP
-Operator --> H
-Operator --> CP
-Operator --> RF
-Operator --> LO
-Operator --> PR
-Operator --> VN
-Operator --> UN
-Operator --> RN
-Operator --> DN
-Operator --> SV
-Operator --> KB
-Operator --> KS
-Operator --> TR
-Operator --> GR
-Operator --> DR
-Operator --> SR
-R ..> VE : <<include>>
-GL ..> GX : <<include>>
-RP ..> VT : <<include>>
-VN ..> UN : <<include>>
-VN ..> RN : <<extend>>
-VN ..> DN : <<extend>>
-GR ..> DR : <<extend>>
-SR ..> DR : <<include>>
+User -- Register
+User -- Login
+User -- Reset
+User -- Profile
+User -- Notifications
+User -- Reports
+User -- Views
+Register ..> Verify : <<include>>
 @enduml

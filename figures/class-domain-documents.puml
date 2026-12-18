@@ -1,10 +1,9 @@
 ﻿@startuml
-left to right direction
+top to bottom direction
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
-title Documents techniques et base de connaissances
 package "References metier" #F1F5F9 {
  class Machine
  class MachineType
@@ -48,6 +47,24 @@ PreventiveTask "0..1" -- "0..*" KnowledgeArticle
 User "0..1" -- "0..*" KnowledgeArticle : auteur
 KnowledgeArticle "1" *-- "0..*" KnowledgeArticleLifecycleEntry
 Panne "0..*" .. "0..*" KnowledgeArticle : codes panne
+
+Machine -[hidden]down-> MaintenancePlan
+MaintenancePlan -[hidden]down-> WorkOrder
+WorkOrder -[hidden]down-> Panne
+Panne -[hidden]down-> DocumentEntity
+DocumentEntity -[hidden]down-> DocumentRejection
+DocumentRejection -[hidden]down-> KnowledgeArticleLifecycleEntry
+MachineType -[hidden]down-> PreventiveTask
+PreventiveTask -[hidden]down-> InterventionReport
+InterventionReport -[hidden]down-> User
+User -[hidden]down-> DocumentLifecycleEntry
+DocumentLifecycleEntry -[hidden]down-> KnowledgeArticle
+Machine -[hidden]right-> MachineType
+MaintenancePlan -[hidden]right-> PreventiveTask
+WorkOrder -[hidden]right-> InterventionReport
+Panne -[hidden]right-> User
+DocumentEntity -[hidden]right-> DocumentLifecycleEntry
+DocumentRejection -[hidden]right-> KnowledgeArticle
 @enduml
 
 

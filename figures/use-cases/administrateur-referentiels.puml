@@ -2,54 +2,35 @@
 left to right direction
 skinparam shadowing false
 skinparam packageStyle rectangle
-skinparam actorStyle awesome
 skinparam linetype ortho
+skinparam nodesep 26
+skinparam ranksep 34
 skinparam defaultFontSize 15
-title Administrateur : utilisateurs, machines et maintenance préventive
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #334155
+}
 actor "Administrateur" as Admin
 rectangle "Plateforme GMAO" {
-package "Utilisateurs" {
-usecase "Gérer les utilisateurs" as AU
-usecase "Approuver ou rejeter les comptes" as AP
-usecase "Approuver ou rejeter en masse" as AB
-usecase "Gérer l'authentification Google" as AG
-usecase "Forcer la réinitialisation du mot de passe" as FR
+  package "Comptes et équipements" {
+    usecase "Gérer les comptes utilisateurs" as Users
+    usecase "Approuver un compte" as Approve
+    usecase "Gérer les types de machines et de modules" as Types
+    usecase "Gérer les machines et leurs modules" as Machines
+    usecase "Consulter la fiche machine, les interventions et la documentation" as MachineFile
+  }
+  package "Maintenance préventive" {
+    usecase "Gérer les plans de maintenance" as Plans
+    usecase "Gérer les tàches et checklists préventives" as Tasks
+  }
 }
-package "Machines et modules" {
-usecase "Gérer les machines" as MM
-usecase "Consulter la fiche et la timeline machine" as MT
-usecase "Gérer les types de machines" as TY
-usecase "Gérer les modules" as MO
-usecase "Gérer les types de modules" as TM
-usecase "Gérer les pièces de module" as MP
-}
-package "Maintenance préventive" {
-usecase "Gérer les plans de maintenance" as PL
-usecase "Changer l'état d'un plan" as TP
-usecase "Gérer les checklists préventives" as CL
-usecase "Synchroniser les checklists depuis les plans" as SC
-}
-}
-Admin --> AU
-Admin --> AP
-Admin --> AB
-Admin --> AG
-Admin --> FR
-Admin --> MM
-Admin --> MT
-Admin --> TY
-Admin --> MO
-Admin --> TM
-Admin --> MP
-Admin --> PL
-Admin --> TP
-Admin --> CL
-Admin --> SC
-AU ..> AP : <<include>>
-AU ..> AB : <<extend>>
-AU ..> AG : <<extend>>
-AU ..> FR : <<extend>>
-MM ..> MT : <<extend>>
-PL ..> TP : <<include>>
-CL ..> SC : <<extend>>
+Admin -- Users
+Admin -- Approve
+Admin -- Types
+Admin -- Machines
+Admin -- MachineFile
+Admin -- Plans
+Admin -- Tasks
+Approve ..> Users : <<extend>>
 @enduml

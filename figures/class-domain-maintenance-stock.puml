@@ -1,10 +1,9 @@
 ﻿@startuml
-left to right direction
+top to bottom direction
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
-title Maintenance, ordres de travail, pieces et stocks
 package "Maintenance" #FEF3C7 {
  class Machine
  class Module
@@ -73,6 +72,29 @@ WorkOrder "1" -- "0..*" PartRequest
 Catalogue "1" -- "0..*" PartRequest
 WorkOrder "1" -- "0..*" OTPieces
 Catalogue "1" -- "0..*" OTPieces
+
+Machine -[hidden]down-> User
+User -[hidden]down-> MaintenancePlanLifecycleEntry
+MaintenancePlanLifecycleEntry -[hidden]down-> WorkOrder
+WorkOrder -[hidden]down-> InterventionReport
+InterventionReport -[hidden]down-> Catalogue
+Catalogue -[hidden]down-> StockMovement
+StockMovement -[hidden]down-> OTPieces
+Module -[hidden]down-> MaintenancePlan
+MaintenancePlan -[hidden]down-> PreventiveTask
+PreventiveTask -[hidden]down-> WorkOrderLifecycleEntry
+WorkOrderLifecycleEntry -[hidden]down-> KPI
+KPI -[hidden]down-> Stock
+Stock -[hidden]down-> ModulePieces
+ModulePieces -[hidden]down-> PartRequest
+Machine -[hidden]right-> Module
+User -[hidden]right-> MaintenancePlan
+MaintenancePlanLifecycleEntry -[hidden]right-> PreventiveTask
+WorkOrder -[hidden]right-> WorkOrderLifecycleEntry
+InterventionReport -[hidden]right-> KPI
+Catalogue -[hidden]right-> Stock
+StockMovement -[hidden]right-> ModulePieces
+OTPieces -[hidden]right-> PartRequest
 @enduml
 
 
