@@ -11,6 +11,11 @@
 % ===================== TYPOGRAPHY =====================
 \usepackage{mathptmx} % Times-like font (required for reports)
 \usepackage{amsmath} % \text{} dans les équations
+% Dans cette classe article, chaque chapitre du rapport est une section.
+% Les figures, tableaux et équations sont donc numérotés par section.
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{equation}{section}
 
 % ===================== GRAPHICS =====================
 \usepackage{graphicx}
@@ -60,7 +65,20 @@
   \@ifstar{\report@section*}{\report@section@break}}
 \newcommand{\report@section@break}[2][]{%
   \ifdim\pagetotal>\z@\clearpage\fi
-  \report@section[#1]{#2}}
+  \if\relax\detokenize{#1}\relax
+    % Sans titre court explicite, \report@section[{}] produirait une ligne
+    % de table des matieres contenant seulement le numero du chapitre.
+    % Ne pas inscrire cette entree au sommaire, tout en conservant le titre,
+    % la numerotation et le signet du chapitre.
+    % Le signet est recree explicitement apres la suppression de la ligne.
+    \begingroup
+      \def\addcontentsline##1##2##3{}%
+      \report@section{#2}%
+      \pdfbookmark[1]{#2}{report.section.\thesection}%
+    \endgroup
+  \else
+    \report@section[#1]{#2}%
+  \fi}
 \makeatother
 
 \titleformat{\subsection}
